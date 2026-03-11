@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad-Gen Pro | Architectural & Commercial Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0b1120; color: #f1f5f9; }
+        .glass-card { background: rgba(22, 30, 48, 0.8); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .input-field { background: #161e30; border: 1px solid #2d3a5a; color: white; transition: 0.3s; }
+        .input-field:focus { border-color: #3b82f6; outline: none; ring: 2px; ring-color: rgba(59, 130, 246, 0.3); }
+        .label-text { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; display: block; }
+        .glow-button { background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%); transition: transform 0.2s; }
+        .glow-button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4); }
+    </style>
+</head>
+<body class="min-h-screen p-6 md:p-12">
+
+<div class="max-w-7xl mx-auto">
+    <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+        <div>
+            <h1 class="text-4xl font-black tracking-tighter italic">AD-GEN <span class="text-blue-500">PRO</span></h1>
+            <p class="text-slate-500 font-medium">World-Class Photography & Ad Prompt Engine</p>
+        </div>
+        <div class="flex gap-4 items-center bg-slate-900/50 p-4 rounded-2xl border border-white/5">
+            <div id="logo-preview" class="w-12 h-12 rounded-lg border-2 border-dashed border-slate-700 flex items-center justify-center text-[10px] text-slate-500 font-bold uppercase overflow-hidden">Logo</div>
+            <div>
+                <input type="file" id="logo-upload" class="hidden" accept="image/*" onchange="handleLogo(this)">
+                <button onclick="document.getElementById('logo-upload').click()" class="text-xs font-bold text-blue-400 hover:text-white transition">UPLOAD BRAND ASSET</button>
+                <p class="text-[10px] text-slate-500">Visible in prompt layout</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-7 space-y-6">
+            
+            <div class="glass-card p-8 rounded-3xl">
+                <div class="flex items-center mb-6"><i class="fas fa-layer-group text-blue-500 mr-3"></i> <h2 class="font-bold">Campaign Intelligence</h2></div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="label-text">Business Sector</label>
+                        <select id="sector" class="input-field w-full p-3 rounded-xl" onchange="updateUI()">
+                            <option value="Business">Corporate / Professional</option>
+                            <option value="Architecture">Architecture / Construction</option>
+                            <option value="Interior">Luxury Interior Design</option>
+                            <option value="Retail">Retail / Flash Sales</option>
+                            <option value="Hiring">Recruitment / Careers</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="label-text">Location Type</label>
+                        <select id="envType" class="input-field w-full p-3 rounded-xl" onchange="updateUI()">
+                            <option value="Indoor">Indoor (Controlled Studio/Office)</option>
+                            <option value="Outdoor">Outdoor (Natural Light/Street)</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="label-text">Campaign Occasion</label>
+                        <input type="text" id="occasion" class="input-field w-full p-3 rounded-xl" placeholder="e.g. Diwali, Gudi Padwa, Summer Launch" value="Gudi Padwa" oninput="updateUI()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl">
+                <div class="flex items-center mb-6"><i class="fas fa-user-astronaut text-purple-500 mr-3"></i> <h2 class="font-bold">Model & Ad Copy</h2></div>
+                <div class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <input type="text" id="subject" class="input-field w-full p-3 rounded-xl" placeholder="Model: South Asian Male, late 30s" value="South Asian male in his late 30s" oninput="updateUI()">
+                        <input type="text" id="outfit" class="input-field w-full p-3 rounded-xl" placeholder="Outfit: Navy Blue Suit" value="Luxurious navy-blue professional business suit" oninput="updateUI()">
+                    </div>
+                    <div>
+                        <label class="label-text">Ad Copy / Promotion Text / Job Description</label>
+                        <textarea id="adContent" rows="3" class="input-field w-full p-4 rounded-xl text-sm" placeholder="Paste your ad text here..." oninput="updateUI()"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl">
+                <div class="flex items-center mb-6"><i class="fas fa-wallet text-emerald-500 mr-3"></i> <h2 class="font-bold">Conversion Details</h2></div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <input type="text" id="oldPrice" class="input-field p-3 rounded-xl" placeholder="Old Price" oninput="updateUI()">
+                    <input type="text" id="newPrice" class="input-field p-3 rounded-xl" placeholder="New Price" oninput="updateUI()">
+                    <input type="text" id="contact" class="input-field p-3 rounded-xl" placeholder="Contact/Address" oninput="updateUI()">
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-5">
+            <div class="sticky top-8 space-y-6">
+                <div class="glass-card p-8 rounded-3xl border-blue-500/20 shadow-2xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-[10px] font-black tracking-widest text-blue-400 bg-blue-500/10 px-3 py-1 rounded-full uppercase">Engine Output: v3.0</span>
+                        <div class="flex gap-2">
+                            <span id="sector-badge" class="text-[10px] bg-slate-800 px-2 py-1 rounded text-slate-400 uppercase font-bold">Business</span>
+                        </div>
+                    </div>
+
+                    <div id="output" class="bg-black/40 p-5 rounded-2xl text-[13px] leading-relaxed text-slate-300 min-h-[450px] border border-slate-800 font-mono italic">
+                        </div>
+
+                    <button onclick="copyToClipboard()" class="w-full mt-8 glow-button text-white font-bold py-5 rounded-2xl shadow-xl uppercase tracking-widest text-sm">
+                        <i class="fas fa-copy mr-2"></i> Copy Professional Prompt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const engineProfiles = {
+        "Architecture": {
+            lens: "Phase One XF, 24mm Wide-Angle Tilt-Shift",
+            aperture: "f/11 (Deep Focus Architectural Sharpness)",
+            lighting: "Volumetric Interior Lighting, Global Illumination, Ray-Traced reflections",
+            composition: "Symmetrical Architectural composition, straight vertical lines, wide field of view"
+        },
+        "Interior": {
+            lens: "Phase One XF, 35mm Prime",
+            aperture: "f/8 (Sharp Textures)",
+            lighting: "Soft-diffused window light, secondary warm incandescent accents, realistic subsurface scattering",
+            composition: "Leading lines, focus on material textures (wood, marble, fabric)"
+        },
+        "Business": {
+            lens: "Phase One XF, 80mm Schneider Kreuznach",
+            aperture: "f/2.8 (Soft Bokeh Background)",
+            lighting: "Three-point Studio Lighting, Rembrandt facial shadows, Softbox catchlights in eyes",
+            composition: "Rule of Thirds portrait, eye-level camera height, approachable confident posture"
+        },
+        "Retail": {
+            lens: "Phase One XF, 50mm Prime",
+            aperture: "f/5.6 (Commercial Clarity)",
+            lighting: "High-Key Commercial Lighting, vibrant color saturation, punchy contrast",
+            composition: "Central framing, product-centric orientation, high energy vibe"
+        },
+        "Hiring": {
+            lens: "Phase One XF, 80mm Prime",
+            aperture: "f/2.8",
+            lighting: "Soft Morning Glow, aspirational and airy atmosphere",
+            composition: "Aspirational perspective, looking slightly upward at subject for status"
+        }
+    };
+
+    function updateUI() {
+        const sector = document.getElementById('sector').value;
+        const env = document.getElementById('envType').value;
+        const profile = engineProfiles[sector];
+        
+        document.getElementById('sector-badge').innerText = sector;
+
+        // Custom Logic for Indoor vs Outdoor Physics
+        let envDetail = "";
+        if (env === "Outdoor") {
+            envDetail = "Golden Hour sun positioning, 5600K color temperature, natural lens flare, polarized sky";
+            profile.lighting = "Natural Sunlight with silver reflector bounce for facial fill";
+        } else {
+            envDetail = "Controlled indoor environment with softbox arrays and artistic bokeh depth";
+        }
+
+        const data = {
+            subject: document.getElementById('subject').value,
+            outfit: document.getElementById('outfit').value,
+            occasion: document.getElementById('occasion').value,
+            prices: `[Was: ${document.getElementById('oldPrice').value || 'NA'} | Now: ${document.getElementById('newPrice').value || 'NA'}]`,
+            contact: document.getElementById('contact').value,
+            content: document.getElementById('adContent').value
+        };
+
+        const finalPrompt = `**MASTER AD COMPOSITION**: ${sector} Campaign for ${data.occasion}.
+**SUBJECT**: Hyper-realistic ${data.subject} posing for a model. Facial structure features hyper-realistic pore-level detail, well-groomed hair, and confident expression.
+**STYLING**: ${data.outfit}. Intricate fabric weave and high-end stitching are razor-sharp and vividly detailed.
+**ENVIRONMENT**: ${env} setting with ${envDetail}. ${profile.composition}. 
+**AD ELEMENTS**: Planned space for Logo and ${data.contact}. Price Strategy: ${data.prices}. Tone inspired by: "${data.content.substring(0, 80)}...".
+**OPTICAL PHYSICS**: ${profile.lens}, ${profile.aperture}, ISO 100. ${profile.lighting}. 
+**QUALITY**: Masterpiece, 8k resolution, crystal-clear, hyper-photorealistic. No blurred limbs, no distorted text, no watermarks, perfectly symmetrical eyes. --ar ${sector === 'Architecture' ? '16:9' : '4:5'}`;
+
+        document.getElementById('output').innerText = finalPrompt;
+    }
+
+    function handleLogo(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const prev = document.getElementById('logo-preview');
+                prev.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover">`;
+                prev.className = "w-12 h-12 rounded-lg overflow-hidden border border-blue-500 shadow-lg shadow-blue-500/20";
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    async function copyToClipboard() {
+        const text = document.getElementById('output').innerText;
+        await navigator.clipboard.writeText(text);
+        alert("Campaign Prompt Copied to Clipboard!");
+    }
+
+    window.onload = updateUI;
+</script>
+
+</body>
+</html>
